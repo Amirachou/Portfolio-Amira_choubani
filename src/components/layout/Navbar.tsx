@@ -1,12 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
 import { styles } from "../../constants/styles";
 import { navLinks } from "../../constants";
 import { logo, menu, close } from "../../assets";
 import { config } from "../../constants/config";
-
-
 
 const Navbar = () => {
   const [active, setActive] = useState<string | null>();
@@ -15,105 +12,48 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-        setActive("");
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    const navbarHighlighter = () => {
+      setScrolled(window.scrollY > 100);
       const sections = document.querySelectorAll("section[id]");
-
-      sections.forEach((current) => {
-        const sectionId = current.getAttribute("id");
-        // @ts-ignore
-        const sectionHeight = current.offsetHeight;
-        const sectionTop =
-          current.getBoundingClientRect().top - sectionHeight * 0.2;
-
-        if (sectionTop < 0 && sectionTop + sectionHeight > 0) {
-          setActive(sectionId);
-        }
+      sections.forEach((section) => {
+        const id = section.getAttribute("id");
+        const height = section.clientHeight;
+        const top = section.getBoundingClientRect().top - height * 0.2;
+        if (top < 0 && top + height > 0) setActive(id);
       });
     };
-
-    window.addEventListener("scroll", navbarHighlighter);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("scroll", navbarHighlighter);
-    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <nav
-      className={`${
-        styles.paddingX
-      } fixed top-0 z-20 flex w-full items-center py-5 ${
-        scrolled ? "bg-primary" : "bg-transparent"
-      }`}
-    >
+    <nav className={`${styles.paddingX} fixed top-0 z-20 flex w-full items-center py-4 transition-colors duration-300 ${scrolled ? "bg-primary/95 backdrop-blur-md shadow-lg" : "bg-transparent"}`}>
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
-        <Link
-          to="/"
-          className="flex items-center gap-2"
-          onClick={() => {
-            window.scrollTo(0, 0);
-          }}
-        >
-          <img src={logo} alt="logo" className="h-25 w-20 object-contain" />
-          <p className="flex cursor-pointer text-[18px] font-bold text-white ">
-            {config.html.title}
-          </p>
+        <Link to="/" className="flex min-w-0 items-center gap-2" onClick={() => window.scrollTo(0, 0)}>
+          <img src={logo} alt="Amira Choubani logo" className="h-12 w-12 object-contain" />
+          <span className="truncate text-sm font-bold text-white sm:text-base">Amira Choubani</span>
         </Link>
-
-        <ul className="hidden list-none flex-row gap-10 sm:flex">
+        <ul className="hidden list-none flex-row gap-8 sm:flex">
           {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.id ? "text-white" : "text-secondary"
-              } cursor-pointer text-[18px] font-medium hover:text-white`}
-            >
+            <li key={nav.id} className={`cursor-pointer text-sm font-medium transition hover:text-white ${active === nav.id ? "text-white" : "text-secondary"}`}>
               <a href={`#${nav.id}`}>{nav.title}</a>
             </li>
           ))}
         </ul>
-
-        <div className="flex flex-1 items-center justify-end sm:hidden">
-          <img
-            src={toggle ? close : menu}
-            alt="menu"
-            className="h-[28px] w-[28px] object-contain"
-            onClick={() => setToggle(!toggle)}
-          />
-
-          <div
-            className={`${
-              !toggle ? "hidden" : "flex"
-            } black-gradient absolute right-0 top-20 z-10 mx-4 my-2 min-w-[140px] rounded-xl p-6`}
-          >
-            <ul className="flex flex-1 list-none flex-col items-start justify-end gap-4">
-              {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins cursor-pointer text-[16px] font-medium ${
-                    active === nav.id ? "text-white" : "text-secondary"
-                  }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                  }}
-                >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="flex items-center sm:hidden">
+          <button type="button" aria-label="Toggle navigation" onClick={() => setToggle(!toggle)}>
+            <img src={toggle ? close : menu} alt="" className="h-7 w-7 object-contain" />
+          </button>
+          {toggle && (
+            <div className="black-gradient absolute right-4 top-16 z-10 min-w-[160px] rounded-xl p-5 shadow-xl">
+              <ul className="flex flex-col gap-4">
+                {navLinks.map((nav) => (
+                  <li key={nav.id} className="text-sm font-medium text-secondary hover:text-white" onClick={() => setToggle(false)}>
+                    <a href={`#${nav.id}`}>{nav.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </nav>
