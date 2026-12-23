@@ -51,7 +51,7 @@ const experiences: TExperience[] = [
     companyName: "Google Developer Groups on Campus — EPI",
     icon: web,
     iconBg: "#E6DEDD",
-    date: "2024 – 2026",
+    date: "Dates to confirm",
     points: [
       "Supported external communication and relationships with partners and the developer community.",
       "Contributed to the coordination and promotion of campus technology activities.",
