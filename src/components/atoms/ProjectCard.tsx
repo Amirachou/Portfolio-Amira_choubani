@@ -1,4 +1,3 @@
-
 import React from "react";
 
 interface Tag {
@@ -12,7 +11,7 @@ interface ProjectProps {
   description: string;
   tags: Tag[];
   image: string;
-  source_code_link: string;
+  sourceCodeLink: string;
 }
 
 export const ProjectCard: React.FC<ProjectProps> = ({
@@ -20,32 +19,31 @@ export const ProjectCard: React.FC<ProjectProps> = ({
   description,
   tags,
   image,
-  source_code_link,
+  sourceCodeLink,
 }) => {
   return (
-    <div className="bg-white-100 p-5 rounded-2xl sm:w-[360px] w-full shadow-md">
-      <div className="relative w-full h-[230px]">
-        <img src={image} alt={name} className="w-full h-full object-cover rounded-2xl" />
-        <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
-          <div
-            onClick={() => window.open(source_code_link, "_blank")}
-            className="bg-black bg-opacity-60 w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-          >
-            <span className="text-white text-lg font-bold">{"</>"}</span>
-          </div>
-        </div>
+    <article className="w-full rounded-2xl border border-white/10 bg-[#151030] p-5 text-left shadow-card sm:w-[360px]">
+      <div className="relative h-[220px] w-full overflow-hidden rounded-xl bg-[#211b3b]">
+        <img src={image} alt={name} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
+        <a
+          href={sourceCodeLink}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Open ${name} source code`}
+          className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/75 text-lg font-bold text-white transition hover:bg-purple-600"
+        >
+          {"</>"}
+        </a>
       </div>
       <div className="mt-5">
-        <h3 className="text-black text-xl font-bold">{name}</h3>
-        <p className="mt-2 text-secondary text-sm">{description}</p>
+        <h3 className="text-xl font-bold text-white">{name}</h3>
+        <p className="mt-2 text-sm leading-6 text-secondary">{description}</p>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        {tags.map((tag, index) => (
-          <p key={index} className={`text-sm ${tag.color}`}>
-            #{tag.name}
-          </p>
+        {tags.map((tag) => (
+          <span key={tag.name} className={`text-xs ${tag.color}`}>#{tag.name}</span>
         ))}
       </div>
-    </div>
+    </article>
   );
 };

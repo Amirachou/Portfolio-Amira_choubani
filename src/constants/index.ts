@@ -1,228 +1,171 @@
-import type {
-  TNavLink,
-  TService,
-  TTechnology,
-  TExperience,
-  TTestimonial,
-  TProject,
-} from "../types";
-
-
-import {
-   mobile,
-  web,
-  html,
-  javascript,
-  typescript,
-  reactjs,
-  nodejs,
-  mongodb,
-  git,
-  figma,
-  docker,
-  threejs,
-} from "../assets";
-
+import type { TNavLink, TService, TTechnology, TExperience, TTestimonial, TProject } from "../types";
+import { mobile, web, html, javascript, typescript, reactjs, nodejs, mongodb, git, figma, docker, threejs, carrent, jobit, tripguide } from "../assets";
 
 export const navLinks: TNavLink[] = [
-  {
-    id: "about",
-    title: "About",
-  },
-  {
-    id: "work",
-    title: "Work",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
-   {
-    id: "resume",
-    title: "Resume",
-  },
+  { id: "about", title: "About" },
+  { id: "work", title: "Experience" },
+  { id: "tech", title: "Skills" },
+  { id: "projects", title: "Projects" },
+  { id: "contact", title: "Contact" },
 ];
 
 const services: TService[] = [
-  {
-    title: " Virtual Reality (VR) Developer",
-    icon: web,
-  },
-  {
-    title: "2D / 3D Game Developer",
-    icon: mobile,
-  },
-  {
-    title: "Augmented & Mixed Reality Developer",
-    icon: web,
-  },
-   {
-    title: " Mobile App Developer",
-    icon: mobile,
-  },
+  { title: "AI & Computer Vision", icon: web },
+  { title: "XR, AR/VR & Unity Development", icon: mobile },
+  { title: "Web & Mobile Engineering", icon: web },
+  { title: "Interactive 2D/3D Experiences", icon: mobile },
 ];
 
-
 const technologies: TTechnology[] = [
-  {
-    name: "HTML 5",
-    icon: html,
-  },
+  { name: "C#", icon: typescript },
+  { name: "Python", icon: javascript },
+  { name: "Unity", icon: web },
+  { name: "JavaScript", icon: javascript },
+  { name: "TypeScript", icon: typescript },
+  { name: "React", icon: reactjs },
+  { name: "React Native", icon: mobile },
+  { name: "Node.js", icon: nodejs },
+  { name: "MongoDB", icon: mongodb },
+  { name: "Three.js", icon: threejs },
+  { name: "Docker", icon: docker },
+  { name: "Git", icon: git },
+  { name: "Figma", icon: figma },
+  { name: "HTML5", icon: html },
+];
 
+const experiences: TExperience[] = [
   {
-    name: "JavaScript",
-    icon: javascript,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-  },
-
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "Three JS",
-    icon: threejs,
-  },
-  {
-    name: "git",
-    icon: git,
-  },
-  {
-    name: "figma",
-    icon: figma,
-  },
-  {
-    name: "docker",
-    icon: docker,
-  },
-];const experiences: TExperience[] = [
-  {
-    title: "VR Developer – Final Year Project (Xfolio)",
-    companyName: "EPI Digital School",
+    title: "Game Developer — AI & Unity Development",
+    companyName: "Envast / ClassQuiz",
     icon: web,
     iconBg: "#383E56",
-    date: "Feb 2025 – Jun 2025",
+    date: "Jul 2025 – Sep 2025",
     points: [
-      "Designed and developed a fully immersive VR portfolio experience in Unity.",
-      "Implemented navigation systems, animated guides, and 3D room transitions.",
-      "Focused on accessibility, interaction design, and immersive storytelling."
-    ]
+      "Worked on game-development features and interactive learning experiences.",
+      "Developed an object-detection / computer-vision workflow for Unity, including model development and integration.",
+      "Contributed to AI-assisted features, chatbot workflows and data collection / processing.",
+    ],
   },
   {
-    title: "Unity Game Developer – Chemistry Lab VR",
-    companyName: "EPI Digital School",
-    icon: mobile,
+    title: "External Relations Specialist",
+    companyName: "Google Developer Groups on Campus — EPI",
+    icon: web,
     iconBg: "#E6DEDD",
-    date: "Mar 2025 – May 2025",
+    date: "Dates to confirm",
     points: [
-      "Created an educational VR game simulating a chemistry lab using Unity and C#.",
-      "Designed molecule interaction mechanics and guided tutorials in VR.",
-      "Led team coordination as Scrum Master using ClickUp and sprint planning."
-    ]
+      "Supported external communication and relationships with partners and the developer community.",
+      "Contributed to the coordination and promotion of campus technology activities.",
+    ],
   },
   {
-    title: "Frontend Developer – Internship Project",
+    title: "Web Development Intern",
     companyName: "Prodigy Infotech",
     icon: reactjs,
     iconBg: "#383E56",
-    date: "Jul 2024 – Aug 2024",
+    date: "Aug 2024 – Sep 2024",
     points: [
-      "Built a responsive landing page and interactive components with React and CSS.",
-      "Integrated UI animations and improved mobile responsiveness.",
-      "Contributed to design adaptation from Figma mockups to functional code."
-    ]
+      "Built responsive web interfaces and interactive front-end components.",
+      "Practised translating interface requirements into maintainable HTML, CSS and JavaScript.",
+    ],
   },
   {
-    title: "Mobile App Developer – My To-Do List App",
-    companyName: "Personal Project",
+    title: "Front-End Development Intern",
+    companyName: "Code Alpha",
     icon: reactjs,
-    iconBg: "#F0E6FA",
-    date: "Jun 2025",
+    iconBg: "#E6DEDD",
+    date: "Aug 2024 – Sep 2024",
     points: [
-      "Created a task management mobile app using React Native (Expo) and MongoDB.",
-      "Implemented user authentication and task CRUD functionalities.",
-      "Designed UI for mobile with responsive layouts and smooth navigation."
-    ]
+      "Developed front-end components and responsive layouts.",
+      "Strengthened practical skills in web UI implementation and debugging.",
+    ],
   },
   {
-    title: "Game Developer – Critter Match Quest (Challenge)",
-    companyName: "Recruitment Challenge",
-    icon: web,
-    iconBg: "#E6F4FF",
-    date: "Jun 2025",
-    points: [
-      "Designed and developed an educational matching game using Unity.",
-      "Implemented level progression, scoring, and visual feedback for children.",
-      "Created custom UI and game logic based on challenge specifications."
-    ]
-  },
-  {
-    title: "VR Designer – Bourguiba Museum Virtual Tour",
-    companyName: "Freelance Project",
+    title: "IEEE Student Activities & Event Organising",
+    companyName: "IEEE Student Community",
     icon: web,
     iconBg: "#DDEAFB",
-    date: "Dec 2024 – Jan 2025",
+    date: "2024 – 2026",
     points: [
-      "Developed a virtual reality museum experience with interactive artwork displays.",
-      "Integrated narration, scene transitions, and spatial audio in Unity.",
-      "Focused on cultural accessibility and visual immersion for public engagement."
-    ]
+      "Helped organise student-facing technical activities and community events.",
+      "Collaborated with peers to support event preparation and coordination.",
+    ],
   },
   {
-    title: "VR Developer – Sousse Virtual Experience",
-    companyName: "Freelance Project",
-    icon: web,
-    iconBg: "#FFF3DC",
-    date: "Feb 2025",
-    points: [
-      "Created a virtual experience simulating cultural and historical spaces in Sousse using Unity.",
-      "Implemented immersive scenes, teleportation navigation, and guided voice instructions.",
-      "Worked closely with local stakeholders to ensure authenticity and educational impact."
-    ]
-  },
-  {
-    title: "Frontend Developer – Responsive Coffee Website",
-    companyName: "Prodigy Tech",
+    title: "Volunteer",
+    companyName: "Tunisian Red Crescent",
     icon: web,
     iconBg: "#FCE4EC",
-    date: "Aug 2024",
+    date: "2024 – 2026",
     points: [
-      "Modified and enhanced a ready-made template into a custom responsive coffee website.",
-      "Added animations and visual components using HTML, CSS, and JavaScript.",
-      "Improved UI/UX consistency for a smooth user experience across devices."
-    ]
+      "Participated in volunteering and community-support activities.",
+    ],
   },
-  {
-    title: "Web Developer – E-commerce Angular Project",
-    companyName: "Academic Project",
-    icon: web,
-    iconBg: "#D7F5DC",
-    date: "Jan 2025",
-    points: [
-      "Built a full Angular e-commerce application with separate admin and client sides.",
-      "Implemented product management (CRUD), cart functionality, and route protection.",
-      "Styled the UI with a pink/girly theme and made it responsive for mobile."
-    ]
-  }
 ];
 
-
-const testimonials: TTestimonial[] = [
-];
+const testimonials: TTestimonial[] = [];
 
 const projects: TProject[] = [
-  
+  {
+    name: "NEUROSCAN-AI",
+    description: "A deep-learning medical-imaging project for brain tumour classification and segmentation. The classifier achieved 98.30% test accuracy and 98.35% macro-F1; the U-Net segmentation model reached a Dice score of 0.7903 and IoU of 0.7123 on the reported test evaluation.",
+    tags: [
+      { name: "Python", color: "text-blue-400" },
+      { name: "PyTorch", color: "text-orange-400" },
+      { name: "ResNet18", color: "text-purple-400" },
+      { name: "U-Net", color: "text-green-400" },
+      { name: "Grad-CAM", color: "text-pink-400" },
+      { name: "Streamlit", color: "text-yellow-300" },
+    ],
+    image: tripguide,
+    sourceCodeLink: "https://github.com/Amirachou/NEUROSCAN-AI",
+  },
+  {
+    name: "GuideXpress Premium — AI Tourist Assistant",
+    description: "An AI-powered tourism assistant combining mobile development, monument recognition and location-aware cultural information, with multilingual interaction and an AR-oriented experience.",
+    tags: [
+      { name: "React Native", color: "text-blue-400" },
+      { name: "TypeScript", color: "text-blue-300" },
+      { name: "Python", color: "text-yellow-300" },
+      { name: "FastAPI", color: "text-green-400" },
+      { name: "YOLOv8", color: "text-purple-400" },
+      { name: "AR", color: "text-pink-400" },
+    ],
+    image: jobit,
+    sourceCodeLink: "https://github.com/Amirachou/tourist-ar-app-stable",
+  },
+  {
+    name: "OncoScan Clinic",
+    description: "A medical-AI application prototype focused on presenting imaging analysis in a clinician-oriented workflow. Project showcase details and model-specific results will be expanded when the final screenshots and model information are added.",
+    tags: [
+      { name: "Python", color: "text-blue-400" },
+      { name: "AI", color: "text-purple-400" },
+      { name: "Streamlit", color: "text-red-300" },
+      { name: "Medical Imaging", color: "text-green-400" },
+    ],
+    image: carrent,
+    sourceCodeLink: "https://github.com/Amirachou",
+  },
+  {
+    name: "Unity 2D Tower Defense",
+    description: "A 2D game-development project built around gameplay systems, level progression and interactive mechanics.",
+    tags: [
+      { name: "Unity", color: "text-white" },
+      { name: "C#", color: "text-purple-400" },
+      { name: "Game Development", color: "text-green-400" },
+    ],
+    image: tripguide,
+    sourceCodeLink: "https://github.com/Amirachou/Tower_Defense_2d",
+  },
+  {
+    name: "2D Animal Quiz",
+    description: "An educational quiz game that combines simple game mechanics with an accessible, playful user experience.",
+    tags: [
+      { name: "Game Development", color: "text-green-400" },
+      { name: "2D", color: "text-blue-400" },
+    ],
+    image: jobit,
+    sourceCodeLink: "https://github.com/Amirachou/2d_Animal_Quiz",
+  },
 ];
 
 export { services, technologies, experiences, testimonials, projects };
