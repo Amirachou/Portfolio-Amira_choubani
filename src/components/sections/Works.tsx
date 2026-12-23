@@ -1,4 +1,3 @@
-import React from "react";
 import { SectionWrapper } from "../../hoc";
 import { projects } from "../../constants";
 import { ProjectCard } from "../atoms/ProjectCard";
@@ -30,13 +29,11 @@ const Works = () => {
       <p className="mt-4 max-w-3xl text-[17px] leading-[30px] text-secondary">
         {config.sections.works.content}
       </p>
-
       <div className="mt-14 flex w-full flex-wrap justify-center gap-7">
         {projects.map((project, index) => (
           <ProjectCard key={project.name} index={index} {...project} />
         ))}
       </div>
-
       <div className="mt-24 w-full max-w-6xl text-left">
         <p className="text-sm uppercase tracking-[0.25em] text-secondary">Machine learning & AI</p>
         <h3 className="mt-3 text-3xl font-bold text-white">Models I've worked with</h3>
