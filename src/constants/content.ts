@@ -171,9 +171,9 @@ export const ui = {
   "Progetto in programma"
  ],
  "role": [
-  "XR Engineer · Game Developer · AI Developer",
-  "Ingénieure XR · Développeuse de jeux · Développeuse IA",
-  "Ingegnera XR · Sviluppatrice di videogiochi · Sviluppatrice AI"
+  "Computer Engineer · XR, Game & AI Developer",
+  "Ingénieure en informatique · XR, jeux vidéo & IA",
+  "Ingegnera informatica · XR, videogiochi & AI"
  ],
  "intro": [
   "Based in Aosta, Italy. Open to relocate across Italy and Europe.",

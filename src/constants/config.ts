@@ -1,6 +1,6 @@
 export const config = {
   html: {
-    title: "Amira Choubani — XR Engineer, Game Developer & AI Developer",
+    title: "Amira Choubani — Computer Engineer | XR, Game & AI Developer",
     fullName: "Amira Choubani",
     email: "chouamira10@gmail.com",
   },
