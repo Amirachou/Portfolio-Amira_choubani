@@ -15,10 +15,11 @@ const Earth = () => {
 const EarthCanvas = () => {
   return (
     <Canvas
+      className="earth-canvas"
       shadows
-      frameloop="demand"
-      dpr={[1, 2]}
-      gl={{ preserveDrawingBuffer: true }}
+      frameloop="always"
+      dpr={[1, 1.5]}
+      gl={{ antialias: true, alpha: true }}
       camera={{
         fov: 45,
         near: 0.1,
@@ -29,6 +30,9 @@ const EarthCanvas = () => {
       <Suspense fallback={<CanvasLoader />}>
         <OrbitControls
           autoRotate
+          autoRotateSpeed={0.55}
+          enableDamping
+          dampingFactor={0.08}
           enablePan={false}
           enableZoom={false}
           maxPolarAngle={Math.PI / 2}

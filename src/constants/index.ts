@@ -31,15 +31,11 @@ export const navLinks: TNavLink[] = [
   },
   {
     id: "work",
-    title: "Work",
+    title: "Projects",
   },
   {
     id: "contact",
     title: "Contact",
-  },
-   {
-    id: "resume",
-    title: "Resume",
   },
 ];
 

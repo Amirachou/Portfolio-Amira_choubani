@@ -1,4 +1,4 @@
-# Amira Choubani — VR & Game Developer Portfolio
+# Amira Choubani — XR Engineer, Game Developer & AI Developer Portfolio
 
 > 🎮 Portfolio personnel montrant mes compétences en développement de jeux 3D, réalité virtuelle et applications interactives.
 
@@ -35,7 +35,8 @@ Il met en avant mes réalisations en :
 - **Sections ancrées** : About, Work, Contact, Resume  
 - **Affichage de CV** intégré sous forme d’image  
 - **Liste de projets** avec cartes React  
-- **Formulaire de contact** fonctionnel via EmailJS  
+- **Formulaire de contact** via FormSubmit et lien e-mail direct
+- **Galerie d’événements** : ajoutez des captures dans `src/assets/events/` ; leur nom de fichier sert de légende
 - **Animations** avec Framer Motion  
 - **Responsive** sur mobile, tablette et desktop  
 
@@ -60,17 +61,15 @@ Cloner ce dépôt :
 ```bash
 git clone https://github.com/Amirachou/Portfolio-Amira_choubani.git
 cd Portfolio-Amira_choubani
-Scripts & Lancement
+```
 
-Le projet utilise Vite. Voici les commandes principales :
+Installer les dépendances et lancer le serveur local :
 
-Commande
-
-Description
-
-npm run dev
-
-Démarre le serveur de développement (localhost)
-
+```bash
 npm install
 npm run dev
+```
+
+## Media credit
+
+Space background: ["Stars in space background"](https://mixkit.co/free-stock-video/stars-in-space-background-1610/), by Adrian Pelletier, via Mixkit's [Free Stock Video License](https://mixkit.co/license/#videoFree).

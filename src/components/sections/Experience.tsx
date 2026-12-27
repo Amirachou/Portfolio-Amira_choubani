@@ -1,75 +1,40 @@
-import React from "react";
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from "react-vertical-timeline-component";
-
-import "react-vertical-timeline-component/style.min.css";
-
-import { experiences } from "../../constants";
+import { motion } from "framer-motion";
+import { experiences } from "../../constants/content";
+import { useLang } from "../../i18n";
 import { SectionWrapper } from "../../hoc";
 import { Header } from "../atoms/Header";
-import { TExperience } from "../../types";
-import { config } from "../../constants/config";
-
-const ExperienceCard: React.FC<TExperience> = (experience) => {
-  return (
-    <VerticalTimelineElement
-      contentStyle={{
-        background: "#1d1836",
-        color: "#fff",
-      }}
-      contentArrowStyle={{ borderRight: "7px solid  #232631" }}
-      date={experience.date}
-      iconStyle={{ background: experience.iconBg }}
-      icon={
-        <div className="flex h-full w-full items-center justify-center">
-          <img
-            src={experience.icon}
-            alt={experience.companyName}
-            className="h-[60%] w-[60%] object-contain"
-          />
-        </div>
-      }
-    >
-      <div>
-        <h3 className="text-[24px] font-bold text-white">{experience.title}</h3>
-        <p
-          className="text-secondary text-[16px] font-semibold"
-          style={{ margin: 0 }}
-        >
-          {experience.companyName}
-        </p>
-      </div>
-
-      <ul className="ml-5 mt-5 list-disc space-y-2">
-        {experience.points.map((point, index) => (
-          <li
-            key={`experience-point-${index}`}
-            className="text-white-100 pl-1 text-[14px] tracking-wider"
-          >
-            {point}
-          </li>
-        ))}
-      </ul>
-    </VerticalTimelineElement>
-  );
-};
 
 const Experience = () => {
+  const { t, tr } = useLang();
   return (
     <>
-      <Header useMotion={true} {...config.sections.experience} />
-
-      <div className="mt-20 flex flex-col">
-        <VerticalTimeline>
-          {experiences.map((experience, index) => (
-            <ExperienceCard key={index} {...experience} />
-          ))}
-        </VerticalTimeline>
+      <Header useMotion p={t("eyebrowExp")} h2={t("experience")} />
+      <div className="experience-track mt-16 sm:mt-20">
+        <div className="experience-track-rail" aria-hidden="true" />
+        {experiences.map((item, index) => (
+          <motion.article
+            key={item.company}
+            initial={{ opacity: 0, y: 38, x: index % 2 ? 24 : -24 }}
+            whileInView={{ opacity: 1, y: 0, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: index * 0.1, ease: "easeOut" }}
+            className={`experience-entry ${index % 2 ? "experience-entry-right" : ""}`}
+          >
+            <span className="experience-node" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <div className="experience-card">
+              <div className="experience-card-top">
+                <span className="experience-date">{item.date}</span>
+                <span className="experience-card-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p className="experience-company">{item.company}</p>
+              <p className="experience-description">{tr(item.text)}</p>
+            </div>
+          </motion.article>
+        ))}
       </div>
     </>
   );
 };
 
-export default SectionWrapper(Experience, "work");
+export default SectionWrapper(Experience, "experience");

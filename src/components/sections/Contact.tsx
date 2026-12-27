@@ -1,120 +1,130 @@
-import React, { useState, useRef } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
 
 import { EarthCanvas } from "../canvas";
 import { SectionWrapper } from "../../hoc";
 import { slideIn } from "../../utils/motion";
 import { config } from "../../constants/config";
+import { useLang } from "../../i18n";
 import { Header } from "../atoms/Header";
 
-const INITIAL_STATE = Object.fromEntries(
-  Object.keys(config.contact.form).map((input) => [input, ""])
-);
-
-const emailjsConfig = {
-  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
-  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-  accessToken: import.meta.env.VITE_EMAILJS_ACCESS_TOKEN,
-};
+type ContactForm = { name: string; email: string; message: string };
+const INITIAL_STATE: ContactForm = { name: "", email: "", message: "" };
+const fieldNames: (keyof ContactForm)[] = ["name", "email", "message"];
 
 const Contact = () => {
-  const formRef = useRef<React.LegacyRef<HTMLFormElement> | undefined>();
-  const [form, setForm] = useState(INITIAL_STATE);
+  const { t } = useLang();
+  const [form, setForm] = useState<ContactForm>(INITIAL_STATE);
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement> | undefined
-  ) => {
-    if (e === undefined) return;
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
+    setForm((current) => ({ ...current, [name]: value }));
+    setStatus("idle");
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement> | undefined) => {
-    if (e === undefined) return;
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
 
-    emailjs
-      .send(
-        emailjsConfig.serviceId,
-        emailjsConfig.templateId,
-        {
-          form_name: form.name,
-          to_name: config.html.fullName,
-          from_email: form.email,
-          to_email: config.html.email,
-          message: form.message,
-        },
-        emailjsConfig.accessToken
-      )
-      .then(
-        () => {
-          setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
-
-          setForm(INITIAL_STATE);
-        },
-        (error) => {
-          setLoading(false);
-
-          console.log(error);
-          alert("Something went wrong.");
-        }
-      );
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${config.html.email}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...form, _subject: `Portfolio: message from ${form.name}` }),
+      });
+      const result = await response.json();
+      if (!response.ok || String(result.success) !== "true") {
+        throw new Error(result.message || "The contact form request failed.");
+      }
+      setStatus("success");
+      setForm({ ...INITIAL_STATE });
+    } catch {
+      setStatus("error");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div
-      className={`flex flex-col-reverse gap-10 overflow-hidden xl:mt-12 xl:flex-row`}
-    >
+    <div className="grid gap-6 overflow-hidden lg:grid-cols-[0.8fr_1.2fr]">
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
-        className="bg-black-100 flex-[0.75] rounded-2xl p-8"
+        className="contact-intro-card flex flex-col justify-between rounded-2xl p-7 sm:p-9"
       >
-        <Header useMotion={false} {...config.contact} />
-
-        <form
-          // @ts-expect-error
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className="mt-12 flex flex-col gap-8"
-        >
-          {Object.keys(config.contact.form).map((input) => {
-            const { span, placeholder } =
-              config.contact.form[input as keyof typeof config.contact.form];
-            const Component = input === "message" ? "textarea" : "input";
-
-            return (
-              <label key={input} className="flex flex-col">
-                <span className="mb-4 font-medium text-white">{span}</span>
-                <Component
-                  type={input === "email" ? "email" : "text"}
-                  name={input}
-                  value={form[`${input}`]}
-                  onChange={handleChange}
-                  placeholder={placeholder}
-                  className="bg-tertiary placeholder:text-secondary rounded-lg border-none px-6 py-4 font-medium text-white outline-none"
-                  {...(input === "message" && { rows: 7 })}
-                />
-              </label>
-            );
-          })}
-          <button
-            type="submit"
-            className="bg-tertiary shadow-primary w-fit rounded-xl px-8 py-3 font-bold text-white shadow-md outline-none"
+        <div>
+          <Header useMotion={false} p={config.html.fullName} h2={t("contact")} />
+          <p className="mt-5 max-w-sm text-sm leading-7 text-secondary sm:text-base">{t("contactIntro")}</p>
+        </div>
+        <div className="mt-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">{t("contactDirect")}</p>
+          <a
+            href={`mailto:${config.html.email}`}
+            className="mt-2 inline-flex max-w-full items-center gap-2 break-all text-base font-semibold text-accent transition hover:text-white sm:text-lg"
           >
-            {loading ? "Sending..." : "Send"}
-          </button>
-        </form>
+            {config.html.email}
+            <span aria-hidden="true">↗</span>
+          </a>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a className="social-link" href="https://github.com/Amirachou" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a className="social-link" href="https://www.linkedin.com/in/amira-choubani-66b20b233/fr/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div className="earth-showcase" aria-label={t("contactGlobe")} role="img">
+          <EarthCanvas />
+        </div>
       </motion.div>
 
       <motion.div
         variants={slideIn("right", "tween", 0.2, 1)}
-        className="h-[350px] md:h-[550px] xl:h-auto xl:flex-1"
+        className="contact-form-card rounded-2xl p-7 sm:p-9"
       >
-        <EarthCanvas />
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          {fieldNames.map((field) => (
+            <label key={field} className="flex flex-col gap-2">
+              <span className="text-sm font-medium text-slate-200">{t(field)}</span>
+              {field === "message" ? (
+                <textarea
+                  required
+                  name={field}
+                  value={form[field]}
+                  onChange={handleChange}
+                  rows={5}
+                  className="contact-input resize-y"
+                  placeholder={config.contact.form[field].placeholder}
+                  autoComplete="off"
+                />
+              ) : (
+                <input
+                  required
+                  type={field === "email" ? "email" : "text"}
+                  name={field}
+                  value={form[field]}
+                  onChange={handleChange}
+                  className="contact-input"
+                  placeholder={config.contact.form[field].placeholder}
+                  autoComplete={field === "name" ? "name" : "email"}
+                />
+              )}
+            </label>
+          ))}
+          {status === "success" && (
+            <p role="status" className="text-sm text-accent">{t("ok")}</p>
+          )}
+          {status === "error" && (
+            <p role="alert" className="text-sm leading-6 text-amber-200">
+              {t("fail")}{" "}
+              <a className="font-semibold underline underline-offset-4" href={`mailto:${config.html.email}`}>
+                {config.html.email}
+              </a>
+            </p>
+          )}
+          <button type="submit" disabled={loading} className="button-primary mt-1 w-fit disabled:cursor-wait disabled:opacity-60">
+            {loading ? t("sending") : t("send")}
+            {!loading && <span aria-hidden="true">↗</span>}
+          </button>
+        </form>
       </motion.div>
     </div>
   );

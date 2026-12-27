@@ -3,14 +3,14 @@ import {
   About,
   Contact,
   Experience,
-  Feedbacks,
   Hero,
   Navbar,
+  StarsCanvas,
   Tech,
   Works,
-  StarsCanvas,
 } from "./components";
 import { useEffect } from "react";
+import Events from "./components/sections/Events";
 import { config } from "./constants/config";
 
 const App = () => {
@@ -22,27 +22,32 @@ const App = () => {
 
   return (
     <BrowserRouter>
-      <div className="relative z-0 bg-primary">
-        {/* ⭐ Fond étoilé global */}
-        <div className="absolute inset-0 -z-10 pointer-events-none">
+      <div className="site-shell relative z-0 isolate min-h-screen bg-primary text-white">
+        <div className="site-backdrop pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+        <div className="space-video-backdrop" aria-hidden="true">
+          <video
+            className="space-background-video"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            poster="/space-background-poster.jpg"
+          >
+            <source src="/space-background.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div className="ambient-particles pointer-events-none absolute inset-0 z-0" aria-hidden="true">
           <StarsCanvas />
         </div>
-
-        {/* Section Hero sans le motif vague */}
-        <div>
+        <div className="relative z-10">
           <Navbar />
           <Hero />
-        </div>
-
-        {/* Les autres sections */}
-        <About />
-        <Experience />
-        <Tech />
-        <Works />
-        <Feedbacks />
-
-        {/* Contact avec Terre animée */}
-        <div className="relative z-10 bg-black-100">
+          <About />
+          <Experience />
+          <Tech />
+          <Works />
+          <Events />
           <Contact />
         </div>
       </div>

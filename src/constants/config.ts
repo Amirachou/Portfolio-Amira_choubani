@@ -1,15 +1,14 @@
-import type { TConfig } from "../types";
-export const config: TConfig = {
+export const config = {
   html: {
-    title: "Amira Choubani — VR & Game Developer Portfolio",
+    title: "Amira Choubani — XR Engineer, Game Developer & AI Developer",
     fullName: "Amira Choubani",
     email: "chouamira10@gmail.com",
   },
   hero: {
     name: "Amira Choubani",
-    p: [
-      "🎮VR & Gaming Engineer passionate about immersive and interactive 3D experiences",
-      "I build 3D environments, interactive games with Unity",
+     p: [
+      "VR, AI, Web & Mobile developer",
+      "I build immersive experiences and useful apps",
     ],
   },
   contact: {
@@ -31,21 +30,11 @@ export const config: TConfig = {
     },
   },
 
-  // 🆕 Nouvelle section pour les liens
-  links: {
-    github: "https://github.com/amira-choubani",
-    linkedin: "https://www.linkedin.com/in/amira-choubani",
-    resume: "/Amira_Choubani_CV.pdf", // chemin relatif vers ton fichier dans /public
-  },
-
   sections: {
     about: {
       p: "Who I am",
       h2: "About Me.",
-      content: `I'm a VR & Gaming Engineer with a deep interest in immersive experiences,
-      interactive storytelling, and real-time 3D applications. I work with Unity and Three.js
-      to build engaging environments for web and VR platforms. My goal is to combine creativity and
-      technology to make digital spaces more alive and meaningful.`,
+      content: `I'm a developer working across three fields: virtual reality and games, artificial intelligence, and web and mobile development. I like turning ideas into experiences people can actually use.`,
     },
     experience: {
       p: "My background",
